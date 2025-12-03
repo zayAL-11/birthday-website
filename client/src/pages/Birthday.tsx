@@ -4,7 +4,8 @@ import confetti from "canvas-confetti";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
-import cakePixel from "@assets/generated_images/pixel_art_birthday_cake.png";
+import cakePixel from "@assets/generated_images/pixel_art_birthday_cake_sticker_style.png";
+import envelopePixel from "@assets/generated_images/pixel_art_closed_envelope_sticker.png";
 
 export default function Birthday() {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +61,7 @@ export default function Birthday() {
           <img 
             src={cakePixel} 
             alt="Birthday Cake" 
-            className="w-full h-full object-contain pixelated drop-shadow-[0_0_30px_rgba(255,255,0,0.3)]"
+            className="w-full h-full object-contain pixelated drop-shadow-[0_8px_16px_rgba(0,0,0,0.3)] mix-blend-normal"
             onError={(e) => {
               // Fallback if image generation failed
               e.currentTarget.src = "https://placehold.co/400x400/000000/FFFFFF?text=CAKE";
@@ -74,12 +75,16 @@ export default function Birthday() {
           className="cursor-pointer inline-block"
           onClick={() => setIsOpen(true)}
         >
-           <div className="relative group">
-            <div className="absolute inset-0 bg-pixel-yellow blur-xl opacity-20 group-hover:opacity-50 transition-opacity duration-500"></div>
-            <Mail className="w-32 h-32 md:w-48 md:h-48 text-white fill-pixel-pink stroke-[1.5]" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-              <span className="font-pixel text-xs text-black bg-white px-2 py-1">OPEN ME</span>
-            </div>
+           <div className="relative group flex flex-col items-center gap-2">
+            <div className="absolute inset-0 bg-pixel-yellow blur-2xl opacity-10 group-hover:opacity-40 transition-opacity duration-500"></div>
+            <img 
+              src={envelopePixel} 
+              alt="Open Envelope" 
+              className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]"
+            />
+            <span className="font-pixel text-xs md:text-sm text-black bg-white px-3 py-1 rounded-full border-2 border-black shadow-[2px_2px_0_rgba(0,0,0,1)] animate-bounce">
+              CLICK TO OPEN
+            </span>
            </div>
         </motion.div>
       </motion.div>
