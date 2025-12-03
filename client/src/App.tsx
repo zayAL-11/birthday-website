@@ -11,6 +11,7 @@ import Home from "@/pages/Home";
 import HeroDossier from "@/pages/HeroDossier";
 import MiniGame from "@/pages/MiniGame";
 import Birthday from "@/pages/Birthday";
+import MissionComplete from "@/pages/MissionComplete";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/dossier" component={HeroDossier} />
       <Route path="/minigame" component={MiniGame} />
       <Route path="/birthday" component={Birthday} />
+      <Route path="/mission-complete" component={MissionComplete} />
       <Route component={NotFound} />
     </Switch>
   );

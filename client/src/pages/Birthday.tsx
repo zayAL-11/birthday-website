@@ -7,8 +7,19 @@ import { Mail } from "lucide-react";
 import cakePixel from "@assets/generated_images/pixel_art_birthday_cake_on_black_background.png";
 import envelopePixel from "@assets/generated_images/pixel_art_envelope_on_black_background.png";
 
+import { useLocation } from "wouter";
+
 export default function Birthday() {
   const [isOpen, setIsOpen] = useState(false);
+  const [, setLocation] = useLocation();
+
+  const handleOpenChange = (open: boolean) => {
+    setIsOpen(open);
+    if (!open) {
+      // Redirect when closed
+      setLocation("/mission-complete");
+    }
+  };
 
   useEffect(() => {
     // Launch confetti loop
@@ -89,7 +100,7 @@ export default function Birthday() {
         </motion.div>
       </motion.div>
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="bg-card border-4 border-primary rounded-none font-retro max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-pixel text-primary text-xl md:text-2xl mb-4 text-center border-b-2 border-dashed border-muted pb-4">
