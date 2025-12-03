@@ -41,7 +41,8 @@ export default function MissionComplete() {
             <img 
               src={i % 4 === 0 ? catPixel : i % 4 === 1 ? rabbitPixel : i % 4 === 2 ? spideyFace : potatoPixel} 
               alt="Cute Sticker" 
-              className="w-full h-full object-contain pixelated mix-blend-screen drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]"
+              className="w-full h-full object-contain pixelated drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]"
+              style={{ filter: "url(#remove-black)" }}
             />
           </motion.div>
         ))}
@@ -85,7 +86,8 @@ export default function MissionComplete() {
           <img 
             src={potatoPixel} 
             alt="Grateful Potato" 
-            className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated mix-blend-screen mx-auto"
+            className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated mx-auto"
+            style={{ filter: "url(#remove-black)" }}
           />
           <span className="font-pixel text-xs text-black mt-2 block">YOU (POTATO FORM)</span>
         </motion.div>

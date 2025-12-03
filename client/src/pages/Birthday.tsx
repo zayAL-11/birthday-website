@@ -72,7 +72,8 @@ export default function Birthday() {
           <img 
             src={cakePixel} 
             alt="Birthday Cake" 
-            className="w-full h-full object-contain pixelated mix-blend-screen"
+            className="w-full h-full object-contain pixelated"
+            style={{ filter: "url(#remove-black)" }}
             onError={(e) => {
               // Fallback if image generation failed
               e.currentTarget.src = "https://placehold.co/400x400/000000/FFFFFF?text=CAKE";
@@ -91,7 +92,8 @@ export default function Birthday() {
             <img 
               src={envelopePixel} 
               alt="Open Envelope" 
-              className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated mix-blend-screen"
+              className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated"
+              style={{ filter: "url(#remove-black)" }}
             />
             <span className="font-pixel text-xs md:text-sm text-black bg-white px-3 py-1 rounded-full border-2 border-black shadow-[2px_2px_0_rgba(0,0,0,1)] animate-bounce">
               CLICK TO OPEN
