@@ -5,12 +5,22 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+import LoadingScreen from "@/components/LoadingScreen";
+import SecondLoadingScreen from "@/components/SecondLoadingScreen";
+import Home from "@/pages/Home";
+import HeroDossier from "@/pages/HeroDossier";
+import MiniGame from "@/pages/MiniGame";
+import Birthday from "@/pages/Birthday";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={LoadingScreen} />
+      <Route path="/home" component={Home} />
+      <Route path="/choice-loading" component={SecondLoadingScreen} />
+      <Route path="/dossier" component={HeroDossier} />
+      <Route path="/minigame" component={MiniGame} />
+      <Route path="/birthday" component={Birthday} />
       <Route component={NotFound} />
     </Switch>
   );
