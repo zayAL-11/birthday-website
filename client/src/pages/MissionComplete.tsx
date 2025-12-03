@@ -23,31 +23,32 @@ const stickerVariants = {
 export default function MissionComplete() {
   return (
     <div className="min-h-screen bg-pixel-pink overflow-hidden relative flex flex-col items-center justify-center p-4 text-center">
-      {/* Chaotic Background Elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
+      {/* FOREGROUND STICKERS (In front of text) */}
+      <div className="absolute inset-0 pointer-events-none z-50">
+        {[...Array(12)].map((_, i) => (
           <motion.div
-            key={i}
+            key={`fg-${i}`}
             custom={i}
             variants={stickerVariants}
             initial="initial"
             animate="animate"
-            className="absolute w-16 h-16 md:w-24 md:h-24"
+            className="absolute w-24 h-24 md:w-32 md:h-32"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 90}%`,
+              top: `${Math.random() * 90}%`,
             }}
           >
             <img 
               src={i % 4 === 0 ? catPixel : i % 4 === 1 ? rabbitPixel : i % 4 === 2 ? spideyFace : potatoPixel} 
               alt="Cute Sticker" 
-              className="w-full h-full object-contain pixelated mix-blend-screen"
+              className="w-full h-full object-contain pixelated mix-blend-screen drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]"
             />
           </motion.div>
         ))}
       </div>
 
-      <div className="z-10 space-y-8 bg-white/90 p-8 md:p-12 border-8 border-white shadow-[20px_20px_0_rgba(0,0,0,0.1)] max-w-4xl">
+      {/* Text Container */}
+      <div className="z-10 space-y-8 bg-white/90 p-8 md:p-12 border-8 border-white shadow-[20px_20px_0_rgba(0,0,0,0.1)] max-w-4xl relative">
         <motion.h1 
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
