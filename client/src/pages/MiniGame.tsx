@@ -38,18 +38,23 @@ export default function MiniGame() {
 
   // Spawn items
   useEffect(() => {
-    const newItems: GameItem[] = [];
-    for (let i = 0; i < 12; i++) {
-      newItems.push({
-        id: i,
-        x: Math.random() * 80 + 10, // 10% to 90%
-        y: Math.random() * 80 + 10,
-        type: Math.random() > 0.5 ? "bat" : "bow",
-        rotation: Math.random() * 360,
-      });
-    }
-    setItems(newItems);
-    setWinningId(Math.floor(Math.random() * 12));
+    // Force a small delay to ensure mount
+    const timer = setTimeout(() => {
+      const newItems: GameItem[] = [];
+      for (let i = 0; i < 12; i++) {
+        newItems.push({
+          id: i,
+          x: Math.random() * 80 + 10, // 10% to 90%
+          y: Math.random() * 80 + 10,
+          type: Math.random() > 0.5 ? "bat" : "bow",
+          rotation: Math.random() * 360,
+        });
+      }
+      setItems(newItems);
+      setWinningId(Math.floor(Math.random() * 12));
+    }, 100);
+    
+    return () => clearTimeout(timer);
   }, []);
 
   const handleClick = (id: number) => {

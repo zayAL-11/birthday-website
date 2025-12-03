@@ -4,8 +4,8 @@ import confetti from "canvas-confetti";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
-import cakePixel from "@assets/generated_images/pixel_art_birthday_cake_sticker_style.png";
-import envelopePixel from "@assets/generated_images/pixel_art_closed_envelope_sticker.png";
+import cakePixel from "@assets/generated_images/pixel_art_birthday_cake_on_black_background.png";
+import envelopePixel from "@assets/generated_images/pixel_art_envelope_on_black_background.png";
 
 export default function Birthday() {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,7 +61,7 @@ export default function Birthday() {
           <img 
             src={cakePixel} 
             alt="Birthday Cake" 
-            className="w-full h-full object-contain pixelated drop-shadow-[0_8px_16px_rgba(0,0,0,0.3)] mix-blend-normal"
+            className="w-full h-full object-contain pixelated mix-blend-screen"
             onError={(e) => {
               // Fallback if image generation failed
               e.currentTarget.src = "https://placehold.co/400x400/000000/FFFFFF?text=CAKE";
@@ -80,7 +80,7 @@ export default function Birthday() {
             <img 
               src={envelopePixel} 
               alt="Open Envelope" 
-              className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated drop-shadow-[0_4px_8px_rgba(0,0,0,0.2)]"
+              className="w-32 h-32 md:w-48 md:h-48 object-contain pixelated mix-blend-screen"
             />
             <span className="font-pixel text-xs md:text-sm text-black bg-white px-3 py-1 rounded-full border-2 border-black shadow-[2px_2px_0_rgba(0,0,0,1)] animate-bounce">
               CLICK TO OPEN
