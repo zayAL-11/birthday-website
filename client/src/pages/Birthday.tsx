@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import cakePixel from "@assets/generated_images/pixel_art_birthday_cake.png"; // Assuming this will be generated in batch 2
+import { Mail } from "lucide-react";
+import cakePixel from "@assets/generated_images/pixel_art_birthday_cake.png";
 
 export default function Birthday() {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,16 +42,17 @@ export default function Birthday() {
         initial={{ scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: "spring", bounce: 0.5 }}
-        className="z-10 space-y-8 max-w-4xl"
+        className="z-10 space-y-8 max-w-4xl w-full px-4"
       >
-        <h1 className="text-3xl md:text-6xl font-pixel text-transparent bg-clip-text bg-gradient-to-r from-pixel-red via-pixel-yellow to-pixel-blue animate-pulse leading-tight py-4">
-          YOU JUST TURNED 19!!!!
+        <h1 className="text-2xl md:text-5xl font-pixel text-transparent bg-clip-text bg-gradient-to-r from-pixel-red via-pixel-yellow to-pixel-blue animate-pulse leading-tight py-4 drop-shadow-sm">
+          CONGRATULATIONS YOU JUST TURNED 19!!!
           <br />
-          HAPPY BIRTHDAY IBRAHIM
+          <span className="text-xl md:text-3xl text-muted-foreground block mt-4">oldie....</span>
+          <span className="block mt-4 text-pixel-pink">HAPPY BIRTHDAY IBRAHIM</span>
         </h1>
 
         <motion.div 
-          className="relative w-64 h-64 mx-auto"
+          className="relative w-48 h-48 md:w-64 md:h-64 mx-auto"
           animate={{ y: [-10, 10, -10] }}
           transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         >
@@ -67,15 +69,18 @@ export default function Birthday() {
         </motion.div>
 
         <motion.div
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.1, rotate: 5 }}
           whileTap={{ scale: 0.9 }}
+          className="cursor-pointer inline-block"
+          onClick={() => setIsOpen(true)}
         >
-          <Button
-            onClick={() => setIsOpen(true)}
-            className="font-pixel text-lg bg-pixel-pink hover:bg-pixel-pink/80 text-black border-4 border-white rounded-none px-12 py-8 shadow-[8px_8px_0_rgba(255,255,255,0.2)]"
-          >
-            ✉️ READ LETTER
-          </Button>
+           <div className="relative group">
+            <div className="absolute inset-0 bg-pixel-yellow blur-xl opacity-20 group-hover:opacity-50 transition-opacity duration-500"></div>
+            <Mail className="w-32 h-32 md:w-48 md:h-48 text-white fill-pixel-pink stroke-[1.5]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <span className="font-pixel text-xs text-black bg-white px-2 py-1">OPEN ME</span>
+            </div>
+           </div>
         </motion.div>
       </motion.div>
 

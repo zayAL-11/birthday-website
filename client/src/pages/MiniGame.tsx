@@ -22,6 +22,11 @@ const MESSAGES = [
   "A stunning display of clicking ability.",
   "Are you winning yet?",
   "Riveting gameplay.",
+  "Not this one.",
+  "Try again.",
+  "Nope.",
+  "Still not it.",
+  "Keep clicking.",
 ];
 
 export default function MiniGame() {
@@ -29,6 +34,7 @@ export default function MiniGame() {
   const { toast } = useToast();
   const [items, setItems] = useState<GameItem[]>([]);
   const [clickCount, setClickCount] = useState(0);
+  const [winningId, setWinningId] = useState<number>(-1);
 
   // Spawn items
   useEffect(() => {
@@ -43,6 +49,7 @@ export default function MiniGame() {
       });
     }
     setItems(newItems);
+    setWinningId(Math.floor(Math.random() * 12));
   }, []);
 
   const handleClick = (id: number) => {
@@ -52,7 +59,7 @@ export default function MiniGame() {
     setItems(prev => prev.filter(item => item.id !== id));
 
     // Game Logic
-    if (clickCount >= 8) {
+    if (id === winningId) {
       setLocation("/birthday");
     } else {
       const randomMsg = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
@@ -73,7 +80,7 @@ export default function MiniGame() {
           CLICK THE BOWS AND BATS
         </h1>
         <p className="font-retro text-xl text-muted-foreground mt-2">
-          Score: {clickCount}
+          Find the secret one to proceed...
         </p>
       </div>
 
