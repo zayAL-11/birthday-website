@@ -108,12 +108,17 @@ export default function MiniGame() {
               rotate: item.rotation,
             }}
             onClick={() => handleClick(item.id)}
-            className="w-16 h-16 md:w-24 md:h-24 focus:outline-none hover:scale-110 transition-transform"
+            className="w-20 h-20 md:w-32 md:h-32 focus:outline-none hover:scale-110 transition-transform z-40 flex items-center justify-center"
           >
             <img 
               src={item.type === "bat" ? batSprite : bowSprite} 
               alt={item.type}
               className="w-full h-full object-contain pixelated drop-shadow-[0_4px_0_rgba(0,0,0,0.5)]"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                e.currentTarget.parentElement!.style.backgroundColor = item.type === 'bat' ? 'yellow' : 'pink';
+                e.currentTarget.parentElement!.classList.add('pixel-corners');
+              }}
             />
           </motion.button>
         ))}
