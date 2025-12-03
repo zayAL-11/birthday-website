@@ -84,6 +84,9 @@ export default function MiniGame() {
         <p className="font-retro text-xl text-muted-foreground mt-2">
           Find the secret one to proceed...
         </p>
+        <p className="font-retro text-sm text-white/50 mt-2 animate-pulse">
+          (if bows/bats aren't present refresh the page)
+        </p>
       </div>
 
       {/* Debug / Force Render */}
