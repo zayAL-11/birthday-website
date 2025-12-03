@@ -99,50 +99,29 @@ export default function MiniGame() {
       <div className="absolute inset-0 z-40">
         <AnimatePresence mode="popLayout">
           {items.map((item) => (
-            <motion.button
+            <div
               key={item.id}
-              layout
-              initial={{ scale: 0 }}
-              animate={{ 
-                scale: 1, 
-                opacity: 1,
-                x: [0, 10, -10, 0],
-                y: [0, -10, 10, 0],
-              }}
-              exit={{ scale: 0, opacity: 0 }}
-              transition={{ 
-                scale: { type: "spring", bounce: 0.5 },
-                x: { repeat: Infinity, duration: 3 + Math.random() * 2 },
-                y: { repeat: Infinity, duration: 4 + Math.random() * 2 }
-              }}
               style={{
                 position: "absolute",
                 left: `${item.x}%`,
                 top: `${item.y}%`,
-                rotate: item.rotation,
+                width: "80px",
+                height: "80px",
+                zIndex: 100, // FORCE VISIBILITY
               }}
               onClick={() => handleClick(item.id)}
-              className="w-24 h-24 md:w-32 md:h-32 absolute focus:outline-none hover:scale-110 active:scale-95 transition-transform flex items-center justify-center cursor-pointer"
+              className="cursor-pointer hover:scale-110 transition-transform"
             >
+               {/* DEBUG BOX - Always visible if images fail */}
+               <div className={`absolute inset-0 border-4 ${item.type === 'bat' ? 'border-pixel-yellow bg-yellow-500/20' : 'border-pixel-pink bg-pink-500/20'} animate-pulse rounded-full`} />
+               
               <img 
                 src={item.type === "bat" ? batSprite : bowSprite} 
                 alt={item.type}
                 draggable={false}
                 className="w-full h-full object-contain pixelated drop-shadow-[0_4px_0_rgba(0,0,0,0.5)] select-none pointer-events-none"
-                onError={(e) => {
-                   // Fallback visual
-                   e.currentTarget.style.display = 'none';
-                   const fallback = document.createElement('div');
-                   fallback.className = `w-16 h-16 ${item.type === 'bat' ? 'bg-pixel-yellow' : 'bg-pixel-pink'} border-4 border-white pixel-corners animate-bounce`;
-                   fallback.innerText = item.type === 'bat' ? '🦇' : '🎀';
-                   fallback.style.display = 'flex';
-                   fallback.style.alignItems = 'center';
-                   fallback.style.justifyContent = 'center';
-                   fallback.style.fontSize = '2rem';
-                   e.currentTarget.parentElement?.appendChild(fallback);
-                }}
               />
-            </motion.button>
+            </div>
           ))}
         </AnimatePresence>
       </div>
