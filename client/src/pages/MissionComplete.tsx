@@ -20,32 +20,76 @@ const stickerVariants = {
   })
 };
 
+// Helper to get position outside center area
+const getRandomPosition = () => {
+  const edge = Math.random() > 0.5 ? 'x' : 'y';
+  if (edge === 'x') {
+    // Place on left or right side
+    return {
+      left: Math.random() > 0.5 ? `${Math.random() * 15}%` : `${85 + Math.random() * 15}%`,
+      top: `${Math.random() * 100}%`
+    };
+  } else {
+    // Place on top or bottom side
+    return {
+      left: `${Math.random() * 100}%`,
+      top: Math.random() > 0.5 ? `${Math.random() * 15}%` : `${85 + Math.random() * 15}%`
+    };
+  }
+};
+
 export default function MissionComplete() {
   return (
     <div className="min-h-screen bg-pixel-pink overflow-hidden relative flex flex-col items-center justify-center p-4 text-center">
-      {/* FOREGROUND STICKERS (In front of text) */}
+      {/* FOREGROUND STICKERS (Around text) */}
       <div className="absolute inset-0 pointer-events-none z-50">
-        {[...Array(12)].map((_, i) => (
-          <motion.div
-            key={`fg-${i}`}
-            custom={i}
-            variants={stickerVariants}
-            initial="initial"
-            animate="animate"
-            className="absolute w-24 h-24 md:w-32 md:h-32"
-            style={{
-              left: `${Math.random() * 90}%`,
-              top: `${Math.random() * 90}%`,
-            }}
-          >
-            <img 
-              src={i % 4 === 0 ? catPixel : i % 4 === 1 ? rabbitPixel : i % 4 === 2 ? spideyFace : potatoPixel} 
-              alt="Cute Sticker" 
-              className="w-full h-full object-contain pixelated drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]"
-              style={{ filter: "url(#remove-black)" }}
-            />
-          </motion.div>
-        ))}
+        {/* Character Stickers */}
+        {[...Array(12)].map((_, i) => {
+          const pos = getRandomPosition();
+          return (
+            <motion.div
+              key={`fg-${i}`}
+              custom={i}
+              variants={stickerVariants}
+              initial="initial"
+              animate="animate"
+              className="absolute w-24 h-24 md:w-32 md:h-32"
+              style={{ left: pos.left, top: pos.top }}
+            >
+              <img 
+                src={i % 4 === 0 ? catPixel : i % 4 === 1 ? rabbitPixel : i % 4 === 2 ? spideyFace : potatoPixel} 
+                alt="Cute Sticker" 
+                className="w-full h-full object-contain pixelated drop-shadow-[0_4px_0_rgba(0,0,0,0.2)]"
+                style={{ filter: "url(#remove-black)" }}
+              />
+            </motion.div>
+          );
+        })}
+
+        {/* Extra Bow Stickers */}
+        {[...Array(15)].map((_, i) => {
+          const pos = getRandomPosition();
+          return (
+            <motion.div
+              key={`bow-${i}`}
+              initial={{ scale: 0, rotate: 0 }}
+              animate={{ 
+                scale: [1, 1.2, 1], 
+                rotate: [0, 15, -15, 0],
+              }}
+              transition={{
+                delay: i * 0.1,
+                duration: 2.5,
+                repeat: Infinity,
+                repeatType: "reverse"
+              }}
+              className="absolute text-4xl md:text-6xl filter drop-shadow-md"
+              style={{ left: pos.left, top: pos.top }}
+            >
+              🎀
+            </motion.div>
+          );
+        })}
       </div>
 
       {/* Text Container */}
